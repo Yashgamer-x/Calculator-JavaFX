@@ -1,4 +1,4 @@
-package com.yashgamerx.calculator;
+package com.yashgamerx.calculator.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
@@ -59,7 +59,38 @@ public class CalculatorController {
         }
     }
 
-    public void clearAll() {
+    @FXML
+    private void clearAll() {
         label.setText("0");
+    }
+
+    @FXML
+    private void handleEqualsClick() {
+        //TODO
+    }
+
+    @FXML
+    private void handleDecimalClick() {
+        //TODO
+    }
+
+    @FXML
+    private void handleNegateClick() {
+        //TODO
+    }
+
+    @FXML
+    private void handleSubtractClick() {
+        //TODO
+    }
+
+    @FXML
+    private void handleMultiply() {
+        //TODO
+    }
+
+    @FXML
+    private void handleDivideClick() {
+        //TODO
     }
 }
