@@ -1,0 +1,7 @@
+.button {
+    -fx-focus-traversable: false;
+}
+
+.calculator-button {
+    -fx-font-size: 24px;
+}
