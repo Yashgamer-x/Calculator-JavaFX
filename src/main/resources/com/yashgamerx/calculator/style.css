@@ -5,3 +5,8 @@
 .calculator-button {
     -fx-font-size: 24px;
 }
+
+.calculator-label {
+    -fx-font-size: 48px;
+    -fx-padding: 10px;
+}
