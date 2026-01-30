@@ -10,52 +10,58 @@ public class CalculatorController {
 
     @FXML
     private void handleZeroClick() {
-        label.setText(label.getText()+0);
+        appendLabel("0");
     }
     @FXML
     private void handleOneClick() {
-        label.setText(label.getText()+1);
+        appendLabel("1");
     }
     @FXML
     private void handleTwoClick() {
-        label.setText(label.getText()+2);
+        appendLabel("2");
     }
     @FXML
     private void handleThreeClick() {
-        label.setText(label.getText()+3);
+        appendLabel("3");
     }
     @FXML
     private void handleFourClick() {
-        label.setText(label.getText()+4);
+        appendLabel("4");
     }
     @FXML
     private void handleFiveClick() {
-        label.setText(label.getText()+5);
+        appendLabel("5");
     }
     @FXML
     private void handleSixClick() {
-        label.setText(label.getText()+6);
+        appendLabel("6");
     }
     @FXML
     private void handleSevenClick() {
-        label.setText(label.getText()+7);
+        appendLabel("7");
     }
     @FXML
     private void handleEightClick() {
-        label.setText(label.getText()+8);
+        appendLabel("8");
     }
     @FXML
     private void handleNineClick() {
-        label.setText(label.getText()+9);
+        appendLabel("9");
     }
 
     @FXML
     private void eraseOneCharacter() {
-        var length = label.getText().length()-1;
-        if(length > 0){
-            label.setText(label.getText().substring(0, length));
-        } else if(length == 0){
-            label.setText("0");
+        final var text = label.getText();
+        final var length = text.length()-1;
+        final var lastCharacter = text.charAt(length);
+        if(lastCharacter == ' '){
+            label.setText(text.substring(0, length - 2));
+        } else {
+            if(length > 0){
+                label.setText(text.substring(0, length));
+            } else {
+                label.setText("0");
+            }
         }
     }
 
@@ -71,12 +77,18 @@ public class CalculatorController {
 
     @FXML
     private void handleDecimalClick() {
-        //TODO
+        final var reversedString = new StringBuilder(label.getText()).reverse().toString();
+        final boolean containsDecimal = reversedString.chars()
+                .takeWhile(c -> c != ' ')
+                .anyMatch(c -> c == '.');
+        if(!containsDecimal){
+            appendLabel(".");
+        }
     }
 
     @FXML
-    private void handleNegateClick() {
-        //TODO
+    private void handleAddClick() {
+        appendLabel(" + ");
     }
 
     @FXML
@@ -90,7 +102,11 @@ public class CalculatorController {
     }
 
     @FXML
-    private void handleDivideClick() {
+    private void handleDivision() {
         //TODO
+    }
+
+    private void appendLabel(String text){
+        label.setText(label.getText()+text);
     }
 }
